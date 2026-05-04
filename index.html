@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outokumpu - Sustainability & ESG Dashboard</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for the interactive dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        outokumpu: {
+                            blue: '#004a87',
+                            green: '#00965e',
+                            light: '#f4f7f6',
+                            dark: '#1f2937'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: theme('colors.outokumpu.light');
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-outokumpu-blue text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-leaf text-2xl text-outokumpu-green"></i>
+                <h1 class="text-2xl font-bold tracking-wide">Outokumpu ESG Hub</h1>
+            </div>
+            <nav class="hidden md:flex gap-6 font-medium">
+                <a href="#" class="hover:text-outokumpu-green transition">Sustainability</a>
+                <a href="#" class="hover:text-outokumpu-green transition">Reports</a>
+                <a href="#" class="hover:text-outokumpu-green transition">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow fade-in">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-4xl font-extrabold text-outokumpu-blue mb-4">Towards a world that lasts forever</h2>
+            <p class="text-lg text-gray-600">
+                Accelerating the green transition. As the global leader in sustainable stainless steel, we are committed to reducing our carbon footprint and driving the circular economy.
+            </p>
+        </div>
+
+        <!-- Key Metrics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            
+            <!-- Metric 1 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-outokumpu-green hover:shadow-lg transition">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-semibold text-gray-700">Recycled Content</h3>
+                    <div class="p-3 bg-green-100 rounded-full text-outokumpu-green">
+                        <i class="fa-solid fa-recycle text-xl"></i>
+                    </div>
+                </div>
+                <div class="text-5xl font-bold text-outokumpu-blue mb-2">97%</div>
+                <p class="text-sm text-gray-500">
+                    Of our material input consists of recycled metals. Kierrätysmateriaalin osuus tuotannossa minimoi neitseellisten luonnonvarojen tarpeen.
+                </p>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-outokumpu-green hover:shadow-lg transition">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-semibold text-gray-700">Carbon Footprint</h3>
+                    <div class="p-3 bg-blue-100 rounded-full text-outokumpu-blue">
+                        <i class="fa-solid fa-cloud text-xl"></i>
+                    </div>
+                </div>
+                <div class="text-5xl font-bold text-outokumpu-blue mb-2">1.6 <span class="text-2xl">kg</span></div>
+                <p class="text-sm text-gray-500">
+                    CO₂e per kg of stainless steel. Hiilijalanjälki on 75 % pienempi kuin terästeollisuuden globaali keskiarvo.
+                </p>
+            </div>
+
+            <!-- Metric 3 -->
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-outokumpu-green hover:shadow-lg transition">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-semibold text-gray-700">Emission Reduction</h3>
+                    <div class="p-3 bg-green-100 rounded-full text-outokumpu-green">
+                        <i class="fa-solid fa-arrow-trend-down text-xl"></i>
+                    </div>
+                </div>
+                <div class="text-5xl font-bold text-outokumpu-blue mb-2">-33%</div>
+                <p class="text-sm text-gray-500">
+                    Scopes 1, 2, and 3 emissions against 2016 baseline. Päästövähennys kohti 42 % tavoitetta vuoteen 2030 mennessä.
+                </p>
+            </div>
+        </div>
+
+        <!-- Integrated Dashboard (Previous Task) -->
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8 border border-gray-100">
+            <div class="mb-6 flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-outokumpu-blue">Sustainability Dashboard</h2>
+                    <p class="text-gray-500">Scopes 1, 2, and 3 Absolute Emissions Trajectory (Mt CO₂e)</p>
+                </div>
+                <button class="mt-4 md:mt-0 px-4 py-2 bg-outokumpu-blue text-white rounded hover:bg-blue-800 transition shadow">
+                    <i class="fa-solid fa-download mr-2"></i> Download Full ESG Report
+                </button>
+            </div>
+            
+            <!-- Chart Container -->
+            <div class="relative h-80 w-full">
+                <canvas id="emissionsChart"></canvas>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-outokumpu-dark text-white py-8 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2026 Outokumpu Prototype. This is an educational prototype.</p>
+            <div class="flex justify-center gap-4 text-gray-400">
+                <a href="#" class="hover:text-white transition"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fa-brands fa-youtube text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script to render the Chart.js Dashboard -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('emissionsChart').getContext('2d');
+            
+            // Mock data representing Outokumpu's emission reduction journey
+            const emissionsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2016 (Baseline)', '2018', '2020', '2022', '2024 (Current)', '2030 (Target)'],
+                    datasets: [
+                        {
+                            label: 'Actual / Projected Emissions',
+                            data: [100, 92, 85, 78, 67, 58], // Normalized data (100 = baseline)
+                            borderColor: '#00965e',
+                            backgroundColor: 'rgba(0, 150, 94, 0.1)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#004a87',
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            fill: true,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Target Pathway',
+                            data: [100, 91.6, 83.2, 74.8, 66.4, 58], // Linear path to -42%
+                            borderColor: '#9ca3af',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false,
+                            tension: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#004a87',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '% of baseline';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 40,
+                            max: 110,
+                            title: {
+                                display: true,
+                                text: 'Emissions (% of 2016 Baseline)'
+                            },
+                            grid: {
+                                color: '#f3f4f6'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
